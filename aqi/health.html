@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Air Pollution — Full Explanation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<style>
+/* ======================================================
+   GEN Z BOLD × SERIOUS AWARENESS DESIGN
+====================================================== */
+:root {
+  /* Backgrounds */
+  --bg: #f8fafc;              /* clean light canvas */
+  --surface: #ffffff;         /* crisp white cards */
+
+  /* Text */
+  --ink: #0f172a;             /* strong near-black */
+  --muted: #475569;           /* darker gray for clarity */
+
+  /* Accent */
+  --accent: #4f46e5;          /* bold indigo (Gen Z favorite) */
+
+  /* Alerts */
+  --danger: #dc2626;          /* punchy but controlled red */
+
+  /* Borders */
+  --border: rgba(15,23,42,0.12);
+}
+
+
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.8;
+}
+
+/* ======================================================
+   LAYOUT
+====================================================== */
+.container {
+  max-width: 920px;
+  margin: auto;
+  padding: 4.5rem 1.5rem;
+}
+
+.section {
+  margin-top: 4.5rem;
+}
+
+.card {
+  background: var(--surface);
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  padding: 2.6rem;
+}
+
+/* ======================================================
+   TYPOGRAPHY
+====================================================== */
+h1 {
+  font-size: clamp(2.4rem, 4vw, 3.2rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.2rem;
+}
+footer {
+  margin-top: 6rem;
+  padding: 2.5rem 1.5rem;
+  border-top: 2px solid var(--border);
+  text-align: center;
+  font-size: 1.05rem;
+  background: linear-gradient(
+    to right,
+    rgba(79,70,229,0.06),
+    rgba(79,70,229,0.02)
+  );
+}
+
+footer b {
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  color: var(--ink);
+}
+
+footer a {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 0.9rem;
+  margin-top: 2.8rem;
+}
+
+h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-top: 2rem;
+}
+
+p {
+  color: var(--muted);
+  max-width: 800px;
+  margin-top: 0.7rem;
+}
+
+strong {
+  color: var(--ink);
+}
+footer {
+  margin-top: 6rem;
+  padding: 2.5rem 1.5rem;
+  border-top: 2px solid var(--border);
+  text-align: center;
+  font-size: 1.05rem;
+  background: linear-gradient(
+    to right,
+    rgba(79,70,229,0.06),
+    rgba(79,70,229,0.02)
+  );
+}
+
+footer b {
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  color: var(--ink);
+}
+
+footer a {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+   /* =========================
+   HAMBURGER MENU
+========================= */
+.menu-container {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 999;
+}
+
+.hamburger {
+  width: 32px;
+  cursor: pointer;
+}
+
+.hamburger span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background: #0f172a;
+  margin: 6px 0;
+  border-radius: 3px;
+}
+
+/* Dropdown menu */
+.menu {
+  position: absolute;
+  top: 42px;
+  right: 0;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  padding: 0.6rem 0;
+  display: none;
+  min-width: 160px;
+}
+
+.menu a {
+  display: block;
+  padding: 0.9rem 1.2rem;
+  text-decoration: none;
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.menu a:hover {
+  background: #eef2ff;
+  color: #2563eb;
+}
+
+/* ======================================================
+   NAV LINK
+====================================================== */
+.back-link {
+  display: inline-block;
+  margin-bottom: 2.5rem;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* ======================================================
+   LISTS
+====================================================== */
+ul {
+  margin-top: 0.8rem;
+  padding-left: 1.3rem;
+}
+
+li {
+  margin-bottom: 0.55rem;
+  color: var(--muted);
+}
+
+/* ======================================================
+   TABLE
+====================================================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.8rem;
+}
+
+th, td {
+  padding: 0.9rem 0.7rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+th {
+  font-weight: 600;
+}
+
+/* ======================================================
+   HIGHLIGHT BLOCK
+====================================================== */
+.highlight {
+  margin-top: 2rem;
+  padding: 1.4rem 1.6rem;
+  border-left: 4px solid var(--accent);
+  background: #f0f1ff;
+  border-radius: 10px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* ======================================================
+   FOOTER
+====================================================== */
+footer {
+  margin-top: 6rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+</style>
+</head>
+
+<body>
+<a href='index.html'>
+<h1 style='text-align:center';> AirSmoker </h1>
+</a>
+<!-- Hamburger Menu -->
+<div class="menu-container">
+  <div class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <div class="menu" id="menu">
+    <a href="index.html">Main Page</a>
+    <a href="aqi.html">Check AQI</a>
+  </div>
+</div>
+
+
+<div class="container">
+
+<a href="index.html" class="back-link">← Back to AQI overview</a>
+
+<h1>Understanding Air Pollution — The Full Picture</h1>
+
+<p>
+Limits, charts, and numbers are frequently used when discussing air pollution.
+However, those ideals have very tangible effects on the human body.
+This page provides a comprehensive explanation of air pollution, including what it is, how it affects families, what AQI does internally, how it operates, and the purpose of this tool.
+</p>
+
+<!-- I -->
+<section class="section card">
+<h2>I. What is air pollution?</h2>
+
+<p>
+Air pollution refers to the presence of harmful substances in the air
+that are not naturally meant to be inhaled in high concentrations.
+These substances can be gases, liquid droplets, or solid particles.
+</p>
+
+<p>
+In cities, air pollution mainly comes from vehicle exhaust,
+industrial emissions, construction dust, burning of fuels,
+power plants, and waste burning.
+</p>
+
+<p>
+What makes air pollution dangerous is that the most harmful pollutants
+are often microscopic. You may not see or smell them,
+but they still enter your body with every breath.
+</p>
+
+<p>
+Polluted outdoor air easily enters homes, schools, and workplaces.
+This means exposure continues even indoors,
+making air pollution a constant presence rather than an occasional event.
+</p>
+</section>
+
+<!-- II -->
+<section class="section card">
+<h2>II. How does air pollution harm you and your family?</h2>
+
+<p>
+Air pollution affects everyone, but not equally.
+The damage depends on age, health, and duration of exposure.
+</p>
+
+<h3>Short-term effects</h3>
+<ul>
+<li>Eye, nose, and throat irritation</li>
+<li>Headaches and fatigue</li>
+<li>Shortness of breath</li>
+<li>Reduced concentration</li>
+</ul>
+
+<h3>Long-term effects</h3>
+<ul>
+<li>Asthma and chronic respiratory diseases</li>
+<li>Heart and lung complications</li>
+<li>Reduced lung development in children</li>
+<li>Increased risk of heart attacks and strokes</li>
+</ul>
+
+<p>
+Because their lungs are still developing, children are particularly at risk.
+Heart and breathing problems are more common in the elderly.
+Low birth weight and developmental problems are more likely to occur in pregnant women who are exposed to contaminated air.
+</p>
+
+<div class="highlight">
+Air pollution does not cause instant damage.
+It accumulates quietly, affecting families over years.
+</div>
+</section>
+
+<!-- III -->
+<section class="section card">
+<h2>III. What harm do pollutants cause to the body?</h2>
+
+<h3>1. Lungs</h3>
+<p>
+Fine particles such as PM2.5 bypass the natural filters in the nose
+and settle deep inside the lungs.
+This causes inflammation, reduced oxygen exchange,
+and increased risk of asthma and bronchitis.
+</p>
+
+<h3>2. Bloodstream and heart</h3>
+<p>
+Ultra-fine particles can cross from the lungs into the bloodstream.
+This increases systemic inflammation, damages blood vessels,
+raises blood pressure, and increases the risk of heart disease and strokes.
+</p>
+
+<h3>3. Brain</h3>
+<p>
+Long-term exposure is linked to reduced cognitive performance,
+memory problems, and increased neurological risks.
+Children and older adults are especially vulnerable.
+</p>
+
+<h3>4. Immune system</h3>
+<p>
+Continuous exposure weakens immune responses,
+making the body less effective at fighting infections,
+especially respiratory illnesses.
+</p>
+</section>
+
+<!-- IV -->
+<section class="section card">
+<h2>IV. What is AQI and how does it work?</h2>
+
+<p>
+AQI (Air Quality Index) is a number used to communicate
+how polluted the air is and what health risks it poses.
+It converts complex air pollution data into a single understandable scale.
+</p>
+
+<p>
+AQI is calculated using multiple pollutants such as PM2.5, PM10,
+nitrogen dioxide, sulfur dioxide, ozone, and carbon monoxide.
+The worst pollutant at a given time determines the AQI value.
+</p>
+
+<table>
+<thead>
+<tr>
+<th>AQI Range</th>
+<th>Category</th>
+<th>Health Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>0–50</td><td>Good</td><td>Minimal or no risk</td></tr>
+<tr><td>51–100</td><td>Satisfactory</td><td>Minor discomfort for sensitive people</td></tr>
+<tr><td>101–200</td><td>Moderate</td><td>Discomfort for people with lung/heart conditions</td></tr>
+<tr><td>201–300</td><td>Poor</td><td>Breathing difficulty for many</td></tr>
+<tr><td>301–400</td><td>Very Poor</td><td>Serious health effects</td></tr>
+<tr><td>401+</td><td>Severe</td><td>Emergency-level conditions</td></tr>
+</tbody>
+</table>
+</section>
+
+<!-- V -->
+<section class="section card">
+<h2>V. Why this tool is useful</h2>
+
+<p>
+Air pollution data is often technical, abstract, and easy to ignore.
+This tool exists to translate raw data into something meaningful.
+</p>
+
+<p>
+By showing real-time AQI, PM2.5 levels,
+and cigarette-equivalent exposure,
+the tool helps users understand relative risk
+without needing scientific expertise.
+</p>
+
+<div class="highlight">
+Awareness does not solve pollution —
+but it empowers people to protect themselves
+and demand cleaner air.
+</div>
+</section>
+
+<footer> <b>
+Educational content for awareness only.<br>
+  Built by Rudra — find me on 
+<a href="https://github.com/Yoyip" target="_blank">GitHub</a> <br>
+  Data source: OpenWeatherMap & public health research.</b>
+  
+  
+
+</footer>
+<script>
+const hamburger = document.getElementById("hamburger");
+const menu = document.getElementById("menu");
+
+hamburger.addEventListener("click", () => {
+  menu.style.display = menu.style.display === "block" ? "none" : "block";
+});
+
+// Close menu when clicking outside
+document.addEventListener("click", (e) => {
+  if (!hamburger.contains(e.target) && !menu.contains(e.target)) {
+    menu.style.display = "none";
+  }
+});
+</script>
+</div>
+</body>
+</html>
