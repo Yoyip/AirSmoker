@@ -1,0 +1,183 @@
+/* ======================================================
+   MOBILE FIRST - BASE STYLES ABOVE
+====================================================== */
+
+/* Small devices (landscape phones, 640px and up) */
+@media (max-width: 640px) {
+  .section {
+    padding: var(--space-3xl) var(--space-md);
+  }
+
+  .container {
+    padding: 0 var(--space-md);
+  }
+
+  .hero {
+    min-height: 80vh;
+    padding: var(--space-3xl) var(--space-md);
+  }
+
+  .big {
+    font-size: clamp(1.75rem, 8vw, 2.5rem);
+  }
+
+  .medium {
+    font-size: var(--text-base);
+  }
+
+  .aqi-box {
+    padding: var(--space-lg);
+  }
+
+  .aqi-result-card {
+    padding: var(--space-lg);
+  }
+
+  .aqi-result-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cigarette-value {
+    font-size: clamp(2rem, 10vw, 3rem);
+  }
+
+  .aqi-result-details {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .particle-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+
+  .city-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pollutant-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-container {
+    top: var(--space-md);
+    right: var(--space-md);
+  }
+
+  footer {
+    padding: var(--space-xl) var(--space-md);
+    font-size: var(--text-sm);
+  }
+
+  table {
+    font-size: var(--text-sm);
+  }
+
+  th, td {
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  .card {
+    padding: var(--space-lg);
+  }
+
+  .additional-pollutants {
+    padding: var(--space-lg);
+  }
+}
+
+/* Medium devices (tablets, 768px and up) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .particle-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .city-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .aqi-result-details {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Large devices (desktops, 1024px and up) */
+@media (min-width: 1024px) {
+  .particle-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .aqi-result-details {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Extra large devices (large desktops, 1280px and up) */
+@media (min-width: 1280px) {
+  .container {
+    max-width: 1200px;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .button,
+  .city-item,
+  .hamburger,
+  .menu a {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  input[type="text"],
+  input[type="search"] {
+    font-size: 16px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .card,
+  .aqi-box,
+  .particle {
+    border-width: 2px;
+  }
+
+  input:focus {
+    outline: 3px solid var(--accent);
+  }
+}
+
+/* Print styles */
+@media print {
+  .menu-container,
+  .hamburger,
+  .menu {
+    display: none !important;
+  }
+
+  .section {
+    page-break-inside: avoid;
+  }
+
+  .aqi-result-card {
+    page-break-inside: avoid;
+  }
+
+  body {
+    background: white;
+    color: black;
+  }
+}
