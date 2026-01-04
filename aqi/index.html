@@ -1,712 +1,163 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<title>You Are Breathing This | Air Pollution Reality</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-<style>
-/* ======================================================
-   RESET + DESIGN TOKENS
-====================================================== */
-:root {
-  --bg-light: #f8fafc;
-  --bg-dark: #020617;
-  --text-light: #0f172a;
-  --text-dark: #e5e7eb;
-  --muted: #94a3b8;
-  --accent: #38bdf8;
-  --danger: #ef4444;
-  --warning: #facc15;
-  --success: #22c55e;
-  --purple: #a855f7;
-}
+    <title>AirSmoker — See what you’re breathing</title>
+    <meta
+      name="description"
+      content="Check real-time PM2.5 + AQI for Indian cities and see cigarette-equivalent exposure per day. Built for awareness." />
 
-* {
-  box-sizing: border-box;
-}
+    <meta property="og:title" content="AirSmoker" />
+    <meta
+      property="og:description"
+      content="Real-time PM2.5 + AQI converted into cigarette-equivalent exposure." />
 
-body {
-  margin: 0;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
-  background: var(--bg-light);
-  color: var(--text-light);
-  line-height: 1.6;
-}
-footer {
-  margin-top: 6rem;
-  padding: 2.5rem 1.5rem;
-  border-top: 2px solid var(--border);
-  text-align: center;
-  font-size: 1.05rem;
-  background: linear-gradient(
-    to right,
-    rgba(79,70,229,0.06),
-    rgba(79,70,229,0.02)
-  );
-}
+    <meta name="theme-color" content="#020617" />
+    <link rel="preconnect" href="https://api.openweathermap.org" />
 
-footer b {
-  font-weight: 600;
-  letter-spacing: 0.2px;
-  color: var(--ink);
-}
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
 
-footer a {
-  color: var(--accent);
-  font-weight: 700;
-  text-decoration: none;
-}
+  <body>
+    <div id="site-header"></div>
 
-footer a:hover {
-  text-decoration: underline;
-}
+    <main>
+      <section class="hero">
+        <div class="container stack-lg">
+          <div class="stack">
+            <div class="hero__kicker">Air pollution reality</div>
+            <h1>
+              You don’t see air pollution.<br />
+              But you breathe it.
+            </h1>
+            <p class="hero__lead">
+              Every breath can carry particles small enough to enter your blood.
+              This tool turns real-time PM2.5 data into an impact metric your
+              brain understands.
+            </p>
+            <div class="row">
+              <a class="btn btn--primary" href="aqi.html">Check AQI</a>
+              <a class="btn" href="health.html">Learn the health impact</a>
+            </div>
+          </div>
 
-/* ======================================================
-   GLOBAL HELPERS
-====================================================== */
-.section {
-  padding: 6rem 1.5rem;
-}
+          <section class="section--tight reveal">
+            <div class="card">
+              <h2>Check your city</h2>
+              <p>
+                Search for a city to see: cigarette-equivalents (prominent), PM2.5
+                and an estimated AQI index.
+              </p>
 
-.dark {
-  background: var(--bg-dark);
-  color: var(--text-dark);
-}
+              <div class="aqi-tool" data-aqi-tool>
+                <div class="search">
+                  <label class="visually-hidden" for="city-search-input-index">Search city</label>
+                  <input
+                    id="city-search-input-index"
+                    class="input"
+                    data-city-input
+                    placeholder="Start typing a city…"
+                    inputmode="search"
+                    autocomplete="off" />
 
-.container {
-  max-width: 1100px;
-  margin: auto;
-}
+                  <div
+                    id="city-search-list-index"
+                    class="search__list"
+                    data-city-list
+                    data-open="false"></div>
 
-.big {
-  font-size: clamp(2.4rem, 6vw, 4.5rem);
-  font-weight: 700;
-  line-height: 1.1;
-}
+                  <div class="search__hint">Tip: use ↑ ↓ and Enter to pick a city.</div>
+                </div>
 
-.medium {
-  font-size: 1.2rem;
-  max-width: 700px;
-  color: var(--muted);
-}
+                <div data-aqi-result aria-live="polite"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
 
-.highlight {
-  color: var(--accent);
-}
+      <section class="section reveal">
+        <div class="container">
+          <div class="card">
+            <h2>In many Indian cities, one day of breathing can equal multiple cigarettes.</h2>
+            <p>
+              You didn’t choose it. You didn’t light it. But your lungs don’t
+              know the difference.
+            </p>
+            <div class="mt-4 row">
+              <a class="btn" href="health.html">Read the full explanation</a>
+              <a class="btn" href="aqi.html">Open AQI tool</a>
+            </div>
+          </div>
+        </div>
+      </section>
 
-.fade {
-  opacity: 0.85;
-}
+      <section class="section reveal">
+        <div class="container stack">
+          <h2>What PM2.5 does to your body</h2>
+          <p class="hero__lead">
+            PM2.5 particles are so small that they bypass your nose and throat,
+            lodge deep inside your lungs, and can enter your bloodstream.
+          </p>
+          <p class="hero__lead">
+            Long-term exposure is linked to asthma, heart disease, reduced lung
+            capacity, and shortened life expectancy.
+            <a class="link" href="health.html">Learn more</a>.
+          </p>
+        </div>
+      </section>
 
-/* ======================================================
-   HERO
-====================================================== */
-.hero {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-}
+      <section class="section reveal">
+        <div class="container">
+          <h2>The invisible stuff</h2>
+          <div class="grid grid-3 mt-5">
+            <article class="card card--hover">
+              <h3>💨 PM2.5</h3>
+              <p>
+                Ultra-fine particles that penetrate lungs and blood. Often the
+                most dangerous pollutant in cities.
+              </p>
+            </article>
 
-.hero h1 {
-  margin-bottom: 1.2rem;
-}
+            <article class="card card--hover">
+              <h3>🌫️ PM10</h3>
+              <p>
+                Larger particles that irritate eyes and throat, and worsen
+                breathing problems.
+              </p>
+            </article>
 
-.hero p {
-  font-size: 1.15rem;
-  max-width: 680px;
-  color: var(--muted);
-}
+            <article class="card card--hover">
+              <h3>⚠️ NO₂</h3>
+              <p>
+                Traffic-related gas that inflames airways and reduces lung
+                function.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
 
-/* ======================================================
-   STAT SECTION
-====================================================== */
-.stat {
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  font-weight: 700;
-  margin: 1.5rem 0;
-}
+    <div id="site-footer"></div>
 
-.stat span {
-  color: var(--danger);
-}
-
-/* ======================================================
-   AQI TOOL
-====================================================== */
-.aqi-box {
-  margin-top: 3rem;
-  background: #020617;
-  border: 1px solid #1e293b;
-  padding: 2rem;
-  border-radius: 20px;
-}
-
-#a city-input {
-  display:none;
-}
-
-#city-input {
-  width: 100%;
-  padding: 1rem;
-  font-size: 1rem;
-  border-radius: 12px;
-  border: none;
-  outline: none;
-  margin-bottom: 1rem;
-}
-
-#city-list {
-  background: #020617;
-  border: 1px solid #1e293b;
-  border-radius: 12px;
-  overflow: hidden;
-  display: none;
-  max-height: 220px;
-}
-
-.city-item {
-  padding: 0.8rem 1rem;
-  cursor: pointer;
-  border-bottom: 1px solid #1e293b;
-}
-
-.city-item:hover {
-  background: #020617;
-  color: var(--accent);
-}
-
-#calc-output {
-  margin-top: 1.2rem;
-  display: none;
-}
-
-#calc-output .cigs {
-  font-size: 1.6rem;
-  font-weight: 700;
-  color: var(--danger);
-}
-
-#aqi-info {
-  margin-top: 1rem;
-  display: none;
-  font-size: 1.1rem;
-}
-
-/* ======================================================
-   PARTICLE GRID
-====================================================== */
-.particle-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
-  gap: 1.5rem;
-  margin-top: 3rem;
-}
-
-.particle {
-  padding: 1.5rem;
-  border-radius: 18px;
-  background: #020617;
-  border: 1px solid #1e293b;
-}
-
-.particle h3 {
-  margin-top: 0;
-  color: var(--accent);
-}
-
-/* ======================================================
-   CITY SNAPSHOT
-====================================================== */
-.city-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
-  gap: 1.5rem;
-  margin-top: 3rem;
-}
-
-.city-card {
-  padding: 1.2rem;
-  border-radius: 16px;
-  border: 1px solid #e5e7eb;
-}
-
-/* ======================================================
-   FOOTER
-====================================================== */
-footer {
-  padding: 3rem 1.5rem;
-  text-align: center;
-  font-size: 0.9rem;
-  color: var(--muted);
-}
-/* =========================
-   HAMBURGER MENU
-========================= */
-.menu-container {
-  position: fixed;
-  top: 1.5rem;
-  right: 1.5rem;
-  z-index: 999;
-}
-
-.hamburger {
-  width: 32px;
-  cursor: pointer;
-}
-
-.hamburger span {
-  display: block;
-  height: 3px;
-  width: 100%;
-  background: #0f172a;
-  margin: 6px 0;
-  border-radius: 3px;
-  transition: 0.3s ease;
-}
-
-/* Menu box */
-.menu {
-  position: absolute;
-  top: 45px;
-  right: 0;
-  background: white;
-  border-radius: 14px;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
-  padding: 0.6rem 0;
-  display: none;
-  min-width: 160px;
-}
-
-.menu a {
-  display: block;
-  padding: 0.9rem 1.2rem;
-  text-decoration: none;
-  color: #0f172a;
-  font-weight: 600;
-}
-
-.menu a:hover {
-  background: #eef2ff;
-  color: #2563eb;
-}
-
-/* ======================================================
-   RESPONSIVE
-====================================================== */
-@media (max-width: 600px) {
-  .section {
-    padding: 4rem 1.2rem;
-  }
-}
-</style>
-</head>
-
-<body>
-<!-- Hamburger Menu -->
-<div class="menu-container">
-  <div class="hamburger" id="hamburger">
-    <span></span>
-    <span></span>
-    <span></span>
-  </div>
-
-  <div class="menu" id="menu">
-    <a href="health.html">Awareness</a>
-    <a href="aqi.html">Check AQI</a>
-  </div>
-</div>
-
-<!-- ======================================================
- HERO
-====================================================== -->
-<a href="index.html" style="text-decoration: none; color: inherit;">
-  <h1 style="text-align: center;">AirSmoker</h1>
-</a>
-
-<section class="section hero">
-  <div class="container">
-    <h1 class="big">
-      You don’t see air pollution.<br>
-      <span class="highlight">But you breathe it.</span>
-    </h1>
-    <p>
-      Every breath you take contains particles small enough to enter your blood.
-      This is not a metaphor. This is today’s reality.
-    </p>
-  </div>
-</section>
-<!-- ======================================================
- LIVE AQI TOOL
-====================================================== -->
-<section class="section dark">
-  <div class="container">
-    <h2 class="big">Check how many 
-cigarettes you consume in a day :)</h2>
-    <p class="medium">
-      Real-time AQI + PM2.5 data. Converted into something your brain understands.
-    </p>
-
-    <div class="aqi-box">
-      <input id="city-input" placeholder="Start typing your city…" />
-
-      <div id="city-list"></div>
-
-      <div id="calc-output"></div>
-
-      <div id="aqi-info"></div>
-    </div>
-  </div>
-</section>
-<!-- ======================================================
- SHOCK STAT
-====================================================== -->
-<section class="section dark">
-  <div class="container">
-    <div class="stat">
-      In many Indian cities,<br>
-      breathing for one day<br>
-      is like smoking <span>multiple cigarettes</span>.
-    </div>
-    <p class="medium">
-      You didn’t choose it. You didn’t light it.
-      But your lungs don’t know the difference.
-    </p>
-	<p>
-	<b>Get to know more about it by clicking on this link -- </b>
-	<a href='health.html'> More Details on Awareness </a><br>
-	<b>Know the AQI of your city by clicking here -- </b>
-	<a href='aqi.html'> Know the AQI of your city </a>
-	</p>
-  </div>
-</section>
-
-
-
-<!-- ======================================================
- HOW IT AFFECTS YOU
-====================================================== -->
-<section class="section">
-  <div class="container">
-    <h2 class="big">What it does to your body</h2>
-    <p class="medium">
-      PM2.5 particles are so small that they bypass your nose and throat,
-      lodge deep inside your lungs, and can enter your bloodstream.
-    </p>
-    <p class="medium">
-      Long-term exposure is linked to asthma, heart disease,
-      reduced lung capacity, and shortened life expectancy. <br>
-	  <b>Know more about it by clicking here</b> <a href='health.html'> Be Aware </a>
-    </p>
-  </div>
-</section>
-
-<!-- ======================================================
- PARTICLES
-====================================================== -->
-<section class="section dark">
-  <div class="container">
-    <h2 class="big">The invisible stuff</h2>
-
-    <div class="particle-grid">
-      <div class="particle">
-        <h3>PM2.5</h3>
-        <p>
-          Ultra-fine particles that penetrate lungs and blood.
-          The most dangerous pollutant in cities.
-        </p>
+    <noscript>
+      <div class="section--tight">
+        <div class="container">
+          <p>
+            JavaScript is required to use the live AQI tool.
+            <a class="link" href="aqi.html">Open AQI</a>.
+          </p>
+        </div>
       </div>
+    </noscript>
 
-      <div class="particle">
-        <h3>PM10</h3>
-        <p>
-          Larger particles that irritate eyes, throat,
-          and worsen breathing problems.
-        </p>
-      </div>
-
-      <div class="particle">
-        <h3>NO₂</h3>
-        <p>
-          Traffic-related gas that inflames airways
-          and reduces lung function.
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- ======================================================
- CLOSING
-====================================================== -->
-
-<footer><b>
-  Built by Rudra — find me on 
-<a href="https://github.com/Yoyip" target="_blank">GitHub</a> <br>
-Data source: OpenWeatherMap Air Pollution API<br>
-  Built for awareness, not comfort.</b>
-</footer>
-
-<!-- ======================================================
- JAVASCRIPT (AQI LOGIC)
-====================================================== -->
-<script>
-const API_KEY = "3a30090267ec8ca1612c19af43189d68";
-
-const cityData = [
-      { name: 'Ahmedabad', lat: 23.0225, lon: 72.5714 },
-      { name: 'Bengaluru', lat: 12.9716, lon: 77.5946 },
-      { name: 'Chennai', lat: 13.0827, lon: 80.2707 },
-      { name: 'Delhi', lat: 28.7041, lon: 77.1025 },
-      { name: 'Hyderabad', lat: 17.3850, lon: 78.4867 },
-      { name: 'Kolkata', lat: 22.5726, lon: 88.3639 },
-      { name: 'Mumbai', lat: 19.0760, lon: 72.8777 },
-      { name: 'Pune', lat: 18.5204, lon: 73.8567 },
-      // Tier-2
-      { name: 'Agra', lat: 27.1767, lon: 78.0081 },
-      { name: 'Ajmer', lat: 26.4499, lon: 74.6399 },
-      { name: 'Aligarh', lat: 27.8974, lon: 78.0880 },
-      { name: 'Amravati', lat: 20.9374, lon: 77.7796 },
-      { name: 'Amritsar', lat: 31.6340, lon: 74.8723 },
-      { name: 'Asansol', lat: 23.6739, lon: 86.9524 },
-      { name: 'Aurangabad', lat: 19.8762, lon: 75.3433 },
-      { name: 'Bareilly', lat: 28.3670, lon: 79.4304 },
-      { name: 'Belgaum', lat: 15.8497, lon: 74.4977 },
-      { name: 'Bhavnagar', lat: 21.7645, lon: 72.1519 },
-      { name: 'Bhiwandi', lat: 19.3002, lon: 73.0588 },
-      { name: 'Bhopal', lat: 23.2599, lon: 77.4126 },
-      { name: 'Bhubaneswar', lat: 20.2961, lon: 85.8245 },
-      { name: 'Bikaner', lat: 28.0229, lon: 73.3119 },
-      { name: 'Bilaspur', lat: 22.0797, lon: 82.1409 },
-      { name: 'Bokaro Steel City', lat: 23.6693, lon: 86.1511 },
-      { name: 'Chandigarh', lat: 30.7333, lon: 76.7794 },
-      { name: 'Coimbatore', lat: 11.0168, lon: 76.9558 },
-      { name: 'Cuttack', lat: 20.4625, lon: 85.8828 },
-      { name: 'Dehradun', lat: 30.3165, lon: 78.0322 },
-      { name: 'Dhanbad', lat: 23.7957, lon: 86.4304 },
-      { name: 'Bhilai', lat: 21.1938, lon: 81.3509 },
-      { name: 'Durgapur', lat: 23.5204, lon: 87.3119 },
-      { name: 'Erode', lat: 11.3410, lon: 77.7172 },
-      { name: 'Faridabad', lat: 28.4089, lon: 77.3178 },
-      { name: 'Firozabad', lat: 27.1591, lon: 78.3957 },
-      { name: 'Ghaziabad', lat: 28.6692, lon: 77.4538 },
-      { name: 'Gorakhpur', lat: 26.8467, lon: 83.0731 },
-      { name: 'Gulbarga', lat: 17.3297, lon: 76.8343 },
-      { name: 'Guntur', lat: 16.3067, lon: 80.4365 },
-      { name: 'Gwalior', lat: 26.2183, lon: 78.1828 },
-      { name: 'Gurugram', lat: 28.4595, lon: 77.0266 },
-      { name: 'Guwahati', lat: 26.1445, lon: 91.7362 },
-      { name: 'Hamirpur', lat: 31.6846, lon: 76.5237 },
-      { name: 'Hubli-Dharwad', lat: 15.3647, lon: 75.1240 },
-      { name: 'Indore', lat: 22.7196, lon: 75.8577 },
-      { name: 'Jabalpur', lat: 23.1815, lon: 79.9864 },
-      { name: 'Jaipur', lat: 26.9124, lon: 75.7873 },
-      { name: 'Jalandhar', lat: 31.3260, lon: 75.5762 },
-      { name: 'Jammu', lat: 32.7266, lon: 74.8570 },
-      { name: 'Jamshedpur', lat: 22.8046, lon: 86.2029 },
-      { name: 'Kanpur', lat: 26.4499, lon: 80.3319 },
-      { name: 'Kochi', lat: 9.9312, lon: 76.2673 },
-      { name: 'Kollam', lat: 8.8932, lon: 76.6141 },
-      { name: 'Kozhikode', lat: 11.2588, lon: 75.7804 },
-      { name: 'Lucknow', lat: 26.8467, lon: 80.9462 },
-      { name: 'Madurai', lat: 9.9252, lon: 78.1198 },
-      { name: 'Meerut', lat: 28.9845, lon: 77.7064 },
-      { name: 'Mysuru', lat: 12.2958, lon: 76.6394 },
-      { name: 'Nagpur', lat: 21.1458, lon: 79.0882 },
-      { name: 'Nashik', lat: 20.5937, lon: 73.7898 },
-      { name: 'Patna', lat: 25.5941, lon: 85.1376 },
-      { name: 'Raipur', lat: 21.2514, lon: 81.6296 },
-      { name: 'Rajkot', lat: 22.3039, lon: 70.8022 },
-      { name: 'Ranchi', lat: 23.3441, lon: 85.3096 },
-      { name: 'Salem', lat: 11.6643, lon: 78.1460 },
-      { name: 'Srinagar', lat: 34.0836, lon: 74.7973 },
-      { name: 'Surat', lat: 21.1702, lon: 72.8311 },
-      { name: 'Thiruvananthapuram', lat: 8.5241, lon: 76.9366 },
-      { name: 'Vadodara', lat: 22.3072, lon: 73.1812 },
-      { name: 'Varanasi', lat: 25.3176, lon: 82.9739 },
-      { name: 'Visakhapatnam', lat: 17.6868, lon: 83.2185 },
-	  // Additional cities (to greatly expand coverage)
-{ name: 'Noida', lat: 28.5355, lon: 77.3910 },
-{ name: 'Greater Noida', lat: 28.4744, lon: 77.5030 },
-{ name: 'Sonipat', lat: 28.9931, lon: 77.0151 },
-{ name: 'Panipat', lat: 29.3909, lon: 76.9635 },
-{ name: 'Rohtak', lat: 28.8955, lon: 76.6066 },
-{ name: 'Hisar', lat: 29.1492, lon: 75.7217 },
-{ name: 'Karnal', lat: 29.6857, lon: 76.9905 },
-
-{ name: 'Ludhiana', lat: 30.9009, lon: 75.8573 },
-{ name: 'Patiala', lat: 30.3398, lon: 76.3869 },
-{ name: 'Bathinda', lat: 30.2100, lon: 74.9455 },
-
-{ name: 'Shimla', lat: 31.1048, lon: 77.1734 },
-{ name: 'Solan', lat: 30.9045, lon: 77.0967 },
-
-{ name: 'Udaipur', lat: 24.5854, lon: 73.7125 },
-{ name: 'Kota', lat: 25.2138, lon: 75.8648 },
-{ name: 'Sikar', lat: 27.6094, lon: 75.1399 },
-{ name: 'Alwar', lat: 27.5529, lon: 76.6346 },
-
-{ name: 'Moradabad', lat: 28.8386, lon: 78.7733 },
-{ name: 'Muzaffarnagar', lat: 29.4727, lon: 77.7085 },
-{ name: 'Shahjahanpur', lat: 27.8800, lon: 79.9050 },
-{ name: 'Mathura', lat: 27.4924, lon: 77.6737 },
-{ name: 'Ayodhya', lat: 26.7922, lon: 82.1998 },
-{ name: 'Prayagraj', lat: 25.4358, lon: 81.8463 },
-
-{ name: 'Darbhanga', lat: 26.1542, lon: 85.8918 },
-{ name: 'Bhagalpur', lat: 25.3478, lon: 86.9824 },
-{ name: 'Muzaffarpur', lat: 26.1209, lon: 85.3647 },
-
-{ name: 'Siliguri', lat: 26.7271, lon: 88.3953 },
-{ name: 'Howrah', lat: 22.5958, lon: 88.2636 },
-{ name: 'Kharagpur', lat: 22.3460, lon: 87.2319 },
-
-{ name: 'Durg', lat: 21.1900, lon: 81.2849 },
-{ name: 'Korba', lat: 22.3595, lon: 82.7501 },
-
-{ name: 'Ujjain', lat: 23.1765, lon: 75.7885 },
-{ name: 'Sagar', lat: 23.8388, lon: 78.7378 },
-{ name: 'Rewa', lat: 24.5373, lon: 81.3042 },
-
-{ name: 'Satara', lat: 17.6805, lon: 74.0183 },
-{ name: 'Kolhapur', lat: 16.7050, lon: 74.2433 },
-{ name: 'Akola', lat: 20.7002, lon: 77.0082 },
-{ name: 'Latur', lat: 18.4088, lon: 76.5604 },
-
-{ name: 'Nanded', lat: 19.1383, lon: 77.3210 },
-{ name: 'Jalgaon', lat: 21.0077, lon: 75.5626 },
-
-{ name: 'Vijayawada', lat: 16.5062, lon: 80.6480 },
-{ name: 'Nellore', lat: 14.4426, lon: 79.9865 },
-{ name: 'Tirupati', lat: 13.6288, lon: 79.4192 },
-
-{ name: 'Warangal', lat: 17.9689, lon: 79.5941 },
-{ name: 'Karimnagar', lat: 18.4386, lon: 79.1288 },
-
-{ name: 'Tiruchirappalli', lat: 10.7905, lon: 78.7047 },
-{ name: 'Thoothukudi', lat: 8.7642, lon: 78.1348 },
-{ name: 'Vellore', lat: 12.9165, lon: 79.1325 },
-
-{ name: 'Mangaluru', lat: 12.9141, lon: 74.8560 },
-{ name: 'Udupi', lat: 13.3409, lon: 74.7421 },
-{ name: 'Ballari', lat: 15.1394, lon: 76.9214 },
-
-{ name: 'Thrissur', lat: 10.5276, lon: 76.2144 },
-{ name: 'Alappuzha', lat: 9.4981, lon: 76.3388 },
-
-{ name: 'Shillong', lat: 25.5788, lon: 91.8933 },
-{ name: 'Imphal', lat: 24.8170, lon: 93.9368 },
-{ name: 'Aizawl', lat: 23.7271, lon: 92.7176 },
-{ name: 'Agartala', lat: 23.8315, lon: 91.2868 },
-
-{ name: 'Itanagar', lat: 27.0844, lon: 93.6053 },
-{ name: 'Dimapur', lat: 25.9096, lon: 93.7266 },
-
-{ name: 'Port Blair', lat: 11.6234, lon: 92.7265 },
-{ name: 'Jodhpur', lat: 26.2389, lon: 73.0243 },
-
-    ];
-
-
-const cityInput = document.getElementById("city-input");
-const cityList = document.getElementById("city-list");
-const calcOutput = document.getElementById("calc-output");
-const aqiInfo = document.getElementById("aqi-info");
-
-function pm25ToCigs(pm25) {
-  return (pm25 / 22).toFixed(1);
-}
-
-cityInput.addEventListener("input", () => {
-  const q = cityInput.value.toLowerCase();
-  cityList.innerHTML = "";
-  if (!q) {
-    cityList.style.display = "none";
-    return;
-  }
-
-  cityData.filter(c => c.name.toLowerCase().startsWith(q))
-    .forEach(city => {
-      const div = document.createElement("div");
-      div.className = "city-item";
-      div.textContent = city.name;
-      div.onclick = () => selectCity(city);
-      cityList.appendChild(div);
-    });
-
-  cityList.style.display = "block";
-});
-function pm25ToAQI(pm25) {
-  const breakpoints = [
-    { cLow: 0.0,   cHigh: 12.0,   aLow: 0,   aHigh: 50 },
-    { cLow: 12.1,  cHigh: 35.4,   aLow: 51,  aHigh: 100 },
-    { cLow: 35.5,  cHigh: 55.4,   aLow: 101, aHigh: 150 },
-    { cLow: 55.5,  cHigh: 150.4,  aLow: 151, aHigh: 200 },
-    { cLow: 150.5, cHigh: 250.4,  aLow: 201, aHigh: 300 },
-    { cLow: 250.5, cHigh: 350.4,  aLow: 301, aHigh: 400 },
-    { cLow: 350.5, cHigh: 500.4,  aLow: 401, aHigh: 500 }
-  ];
-
-  for (let bp of breakpoints) {
-    if (pm25 >= bp.cLow && pm25 <= bp.cHigh) {
-      return Math.round(
-        ((bp.aHigh - bp.aLow) / (bp.cHigh - bp.cLow)) *
-        (pm25 - bp.cLow) +
-        bp.aLow
-      );
-    }
-  }
-
-  return 500;
-}
-const hamburger = document.getElementById("hamburger");
-const menu = document.getElementById("menu");
-
-hamburger.addEventListener("click", () => {
-  menu.style.display = menu.style.display === "block" ? "none" : "block";
-});
-
-// Close menu when clicking outside
-document.addEventListener("click", (e) => {
-  if (!hamburger.contains(e.target) && !menu.contains(e.target)) {
-    menu.style.display = "none";
-  }
-});
-
-function selectCity(city) {
-  cityList.style.display = "none";
-  calcOutput.style.display = "block";
-  calcOutput.innerHTML = "Loading…";
-
-  fetch(`https://api.openweathermap.org/data/2.5/air_pollution?lat=${city.lat}&lon=${city.lon}&appid=${API_KEY}`)
-    .then(r => r.json())
-    .then(data => {
-      const d = data.list[0];
-      const pm25 = d.components.pm2_5;   
-
-      console.log("PM2.5:", pm25);
-      console.log("Real AQI:", pm25ToAQI(pm25));
-
-      const cig = pm25ToCigs(pm25);
-      const realAQI = pm25ToAQI(pm25);
-
-      calcOutput.innerHTML = `
-        <div><strong>${city.name}</strong></div>
-        <div class="cigs">≈ ${cig} cigarettes/day</div>
-        <div class="fade">PM2.5: ${pm25.toFixed(1)} µg/m³</div>
-      `;
-
-      aqiInfo.style.display = "block";
-      aqiInfo.textContent = `AQI: ${realAQI}`;
-    })
-    .catch(err => {
-      console.error(err);
-      calcOutput.innerHTML = "Failed to fetch data.";
-    });
-}
-
-</script>
-
-</body>
+    <script type="module" src="js/app.js"></script>
+  </body>
 </html>
