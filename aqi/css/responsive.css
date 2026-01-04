@@ -1,0 +1,23 @@
+@media (max-width: 720px) {
+  .container {
+    padding: 0 var(--space-5);
+  }
+
+  .section {
+    padding: var(--space-16) 0;
+  }
+
+  .nav {
+    display: none;
+  }
+}
+
+@media (min-width: 721px) {
+  .icon-btn--menu {
+    display: none;
+  }
+
+  .mobile-menu {
+    display: none !important;
+  }
+}
